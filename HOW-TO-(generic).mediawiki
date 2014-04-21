@@ -1,0 +1,111 @@
+In order to compile the TBS6680 drivers 'intree' into the kernel, you've got several options.
+This is the option that should work on any distro.
+
+So let's get starting!
+
+===='''Prepare the build environment'''====
+
+'''This may be different for your distro'''
+
+<pre>
+apt-get build-dep --no-install-recommends linux-image-`uname -r` -y
+</pre>
+
+<pre>
+apt-get install git-core bin86 libncurses5-dev devscripts makedumpfile libelf-dev binutils-dev \
+kernel-package --no-install-recommends -y
+</pre>
+
+===='''Prepare the build'''====
+
+First, clone this repo:
+
+<pre>
+git clone https://github.com/bas-t/tbs6680.git && cd tbs6680
+</pre>
+
+Next, get the source of the kernel:
+
+<pre>
+wget https://www.kernel.org/pub/linux/kernel/v3.x/linux-3.14.1.tar.xz
+
+tar -xJf *.tar.xz
+
+cd linux-3*
+
+make clean && make mrproper
+</pre>
+
+If you are going to use FFdecsawrapper, you'll need this patch:
+
+<pre>
+patch -p1 < ../3.13-dvb-mutex.patch
+</pre>
+
+Add the TBS6680 driver to the build system.
+
+'''For a 32 bits kernel:'''
+
+<pre>
+cp -f ../x86/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
+
+cp -ar ../x86/drivers/media/common/saa716x drivers/media/common
+</pre>
+
+'''For an amd64 kernel:'''
+
+<pre>
+cp -f ../amd64/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
+
+cp -ar ../amd64/drivers/media/common/saa716x drivers/media/common
+</pre>
+
+'''Next:'''
+
+<pre>
+sed -i "s/obj-y += b2c2\/ saa7146\/ siano\//obj-y += b2c2\/ saa7146\/ siano\/ saa716x\//" drivers/media/common/Makefile
+
+sed -i "$ a\
+source \"drivers/media/common/saa716x/Kconfig\"" drivers/media/common/Kconfig
+
+patch -p0 < ../makefile_patch
+
+patch -p0 < ../kconfig_patch
+
+</pre>
+
+===='''Compile the kernel'''====
+
+<pre>
+make oldconfig
+</pre>
+
+The BT_HCIVHCI module is misbehaving, so you may want to exlude it:
+
+
+<pre>
+sed -i "s/CONFIG_BT_HCIVHCI=m/# CONFIG_BT_HCIVHCI is not set/" .config
+</pre>
+If you want to change you kernel config:
+
+<pre>
+make menuconfig
+</pre>
+
+Now build it:
+
+<pre>
+make -j 3
+</pre>
+
+===='''Install it '''====
+
+<pre>
+make modules_install && make install
+</pre>
+
+===='''Update bootloader'''====
+
+On Debian, I don't have to do anything, but you may have to update grub, lilo or whatever bootloader you are using.
+
+Consult your distro's documentation on how to do this.
