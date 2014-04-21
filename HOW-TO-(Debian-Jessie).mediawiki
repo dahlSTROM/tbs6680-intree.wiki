@@ -1,0 +1,181 @@
+In order to compile the TBS6680 drivers 'intree' into the kernel, you've got several options.
+I'll outline the one that I use. That is: recompiling the Debian stock kernel that I am actually running, starting with Debian testing (Jessie, with a 3.13.7 kernel at the time of writing).
+
+So let's get starting!
+
+===='''Prepare the build environment'''====
+<pre>
+apt-get build-dep --no-install-recommends linux-image-`uname -r` -y
+</pre>
+
+<pre>
+apt-get install git-core bin86 libncurses5-dev devscripts makedumpfile libelf-dev binutils-dev \
+kernel-package --no-install-recommends -y
+</pre>
+
+===='''Prepare the build'''====
+
+First, clone this repo:
+
+<pre>
+git clone https://github.com/bas-t/tbs6680.git && cd tbs6680
+</pre>
+
+Next, get the source of the kernel:
+
+<pre>
+apt-get source linux && cd linux*
+</pre>
+
+If you are going to use FFdecsawrapper, you'll need this patch:
+
+<pre>
+patch -p1 < ../3.13-dvb-mutex.patch
+</pre>
+Add the TBS6680 driver to the build system.
+
+'''For a 32 bits kernel:'''
+
+<pre>
+cp -f ../x86/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
+
+cp -ar ../x86/drivers/media/common/saa716x drivers/media/common
+</pre>
+
+'''For an amd64 kernel:'''
+
+<pre>
+cp -f ../amd64/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
+
+cp -ar ../amd64/drivers/media/common/saa716x drivers/media/common
+</pre>
+
+'''Next:'''
+
+<pre>
+sed -i "s/obj-y += b2c2\/ saa7146\/ siano\//obj-y += b2c2\/ saa7146\/ siano\/ saa716x\//" drivers/media/common/Makefile
+
+sed -i "$ a\
+source \"drivers/media/common/saa716x/Kconfig\"" drivers/media/common/Kconfig
+
+patch -p0 < ../makefile_patch
+
+patch -p0 < ../kconfig_patch
+
+</pre>
+
+If this does not give any errors, you are good to go.
+
+===='''Tweak version number of the kernel'''====
+
+In order to avoid conflicts with the running kernel, I give the one I am building a different version number.
+
+<pre>
+_ABINAME=$(cat debian/config/defines | grep 'abiname:' | awk -F"[ ]" '{ print $NF }')
+
+export _ABINAME
+
+sed -i "s/abiname: $_ABINAME/abiname: 90/" debian/config/defines
+
+sed -i "s/ABINAME_PART='-$_ABINAME'/ABINAME_PART='-90'/g" debian/rules.gen
+
+fakeroot debian/rules debian/control-real
+</pre>
+
+I also don't want to compile the huge debug package:
+
+<pre>
+sed -i "s/DEBUG='True'/DEBUG='FALSE'/g" debian/rules.gen
+</pre>
+
+===='''Compile the new kernel'''====
+
+'''For a 32 bits kernel:'''
+
+<pre>
+fakeroot make -f debian/rules.gen setup_i386_none_686-pae
+</pre>
+
+The BT_HCIVHCI module is misbehaving, so you may want to exlude it:
+
+<pre>
+sed -i "s/CONFIG_BT_HCIVHCI=m/# CONFIG_BT_HCIVHCI is not set/" debian/build/build_i386_none_686-pae/.config
+</pre>
+
+If you want to change your kernel config, do:
+
+<pre>
+make -C debian/build/build_i386_none_686-pae menuconfig
+</pre>
+
+Compile the common headers:
+
+<pre>
+export CONCURRENCY_LEVEL=3
+
+fakeroot make -f debian/rules.gen binary-arch_i386_none_real
+</pre>
+
+Compile the arch dependend headers and the kernel (plus some stuff you will probably not use)
+
+<pre>
+fakeroot make -f debian/rules.gen binary-arch_i386_none_686-pae
+</pre>
+
+'''For an amd64  kernel:'''
+
+<pre>
+fakeroot make -f debian/rules.gen setup_amd64_none_amd64
+</pre>
+
+If you want to change your kernel config, do:
+
+The BT_HCIVHCI module is misbehaving, so you may want to exlude it:
+
+<pre>
+sed -i "s/CONFIG_BT_HCIVHCI=m/# CONFIG_BT_HCIVHCI is not set/" debian/build//build_amd64_none_amd64/.config
+</pre>
+
+
+<pre>
+make -C debian/build/build_amd64_none_amd64 menuconfig
+</pre>
+
+Compile the common headers:
+
+<pre>
+export CONCURRENCY_LEVEL=3
+
+fakeroot make -f debian/rules.gen binary-arch_amd64_none_real
+</pre>
+
+Compile the arch dependend headers and the kernel (plus some stuff you will probably not use)
+
+<pre>
+fakeroot make -f debian/rules.gen binary-arch_amd64_none_amd64
+</pre>
+
+'''DONE! You can now install your kernel plus headers.'''
+
+===='''Install the kernel plus headers'''====
+
+<pre>
+cd ..
+
+dpkg -i linux-image*
+
+dpkg -i linux-headers*
+</pre>
+
+If you have unmet dependencies, do:
+
+<pre>
+apt-get -f install
+</pre>
+
+===='''Clean up'''====
+
+<pre>
+cd ..
+rm -rf tbs6680
+</pre>
