@@ -21,7 +21,7 @@ kernel-package --no-install-recommends -y
 First, clone this repo:
 
 <pre>
-git clone https://github.com/bas-t/tbs6680.git && cd tbs6680
+git clone https://github.com/bas-t/tbs-intree.git && cd tbs-intree
 </pre>
 
 Next, get the source of the kernel:
