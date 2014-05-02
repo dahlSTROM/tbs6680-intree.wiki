@@ -9,8 +9,8 @@ apt-get build-dep --no-install-recommends linux-image-`uname -r` -y
 </pre>
 
 <pre>
-apt-get install git-core bin86 libncurses5-dev devscripts makedumpfile libelf-dev binutils-dev \
-kernel-package --no-install-recommends -y
+apt-get install git-core bin86 libncurses5-dev devscripts makedumpfile \
+kernel-package libelf-dev binutils-dev --no-install-recommends -y
 </pre>
 
 ===='''Prepare the build'''====
