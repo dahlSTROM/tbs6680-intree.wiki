@@ -85,13 +85,12 @@ patch -p0 < ../kconfig_patch
 
 ===='''Compile the kernel'''====
 
+'''I've included 3.14.3 configs, you may want to use them. They are in the 'configs' dir. If you do, you can omit the next two commands.'''
+
 <pre>
 make oldconfig
 
 </pre>
-
-'''I've included 3.14.3 configs, you may want to use them. They are in the 'configs' dir.'''
-
 
 The BT_HCIVHCI module is misbehaving, so you may want to exlude it:
 
