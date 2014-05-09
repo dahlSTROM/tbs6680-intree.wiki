@@ -39,7 +39,7 @@ patch -p1 < ../3.13-dvb-mutex.patch
 </pre>
 
 
-Add the TBS driver to the build system.
+Add the TBS drivers to the build system.
 
 '''For a 32 bits kernel (not reccomended):'''
 
