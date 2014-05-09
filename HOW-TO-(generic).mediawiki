@@ -1,4 +1,4 @@
-In order to compile the TBS6680 drivers 'intree' into the kernel, you've got several options.
+In order to compile the TBS drivers 'intree' into the kernel, you've got several options.
 This is the option that should work on any distro.
 
 So let's get starting!
@@ -9,11 +9,13 @@ So let's get starting!
 
 <pre>
 apt-get build-dep --no-install-recommends linux-image-`uname -r` -y
+
 </pre>
 
 <pre>
-apt-get install git-core bin86 libncurses5-dev devscripts makedumpfile libelf-dev binutils-dev \
-kernel-package --no-install-recommends -y
+apt-get install git-core bin86 libncurses5-dev devscripts makedumpfile libelf-dev \
+kernel-package binutils-dev --no-install-recommends -y
+
 </pre>
 
 ===='''Prepare the build'''====
@@ -21,7 +23,10 @@ kernel-package --no-install-recommends -y
 First, clone this repo:
 
 <pre>
+rm -rf tbs-intree
+
 git clone https://github.com/bas-t/tbs-intree.git && cd tbs-intree
+
 </pre>
 
 Next, get the source of the kernel:
@@ -34,6 +39,7 @@ tar -xJf *.tar.xz
 cd linux-3*
 
 make clean && make mrproper
+
 </pre>
 
 If you are going to use FFdecsawrapper, you'll need this patch:
@@ -50,6 +56,7 @@ Add the TBS6680 driver to the build system.
 cp -f ../x86/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
 
 cp -ar ../x86/drivers/media/common/saa716x drivers/media/common
+
 </pre>
 
 '''For an amd64 kernel:'''
@@ -58,6 +65,7 @@ cp -ar ../x86/drivers/media/common/saa716x drivers/media/common
 cp -f ../amd64/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
 
 cp -ar ../amd64/drivers/media/common/saa716x drivers/media/common
+
 </pre>
 
 '''Next:'''
@@ -78,6 +86,7 @@ patch -p0 < ../kconfig_patch
 
 <pre>
 make oldconfig
+
 </pre>
 
 The BT_HCIVHCI module is misbehaving, so you may want to exlude it:
@@ -85,23 +94,27 @@ The BT_HCIVHCI module is misbehaving, so you may want to exlude it:
 
 <pre>
 sed -i "s/CONFIG_BT_HCIVHCI=m/# CONFIG_BT_HCIVHCI is not set/" .config
+
 </pre>
 If you want to change you kernel config:
 
 <pre>
 make menuconfig
+
 </pre>
 
 Now build it:
 
 <pre>
 make -j 3
+
 </pre>
 
 ===='''Install it '''====
 
 <pre>
 make modules_install && make install
+
 </pre>
 
 ===='''Update bootloader'''====
