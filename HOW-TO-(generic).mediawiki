@@ -27,7 +27,7 @@ git clone https://github.com/bas-t/tbs-intree.git && cd tbs-intree
 Next, get the source of the kernel:
 
 <pre>
-wget https://www.kernel.org/pub/linux/kernel/v3.x/linux-3.14.1.tar.xz
+wget https://www.kernel.org/pub/linux/kernel/v3.x/linux-3.14.2.tar.xz
 
 tar -xJf *.tar.xz
 
