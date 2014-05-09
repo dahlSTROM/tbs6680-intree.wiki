@@ -1,4 +1,4 @@
-In order to compile the TBS drivers 'intree' into the kernel, you've got several options.
+In order to compile the supported TBS drivers 'intree' into the kernel, you've got several options.
 I'll outline the one that I use. That is: recompiling the Debian stock kernel that I am actually running, starting with Debian testing (Jessie, with a 3.13.10 kernel at the time of writing).
 
 So let's get starting!
@@ -39,9 +39,9 @@ patch -p1 < ../3.13-dvb-mutex.patch
 </pre>
 
 
-Add the TBS6680 driver to the build system.
+Add the TBS driver to the build system.
 
-'''For a 32 bits kernel:'''
+'''For a 32 bits kernel (not reccomended):'''
 
 <pre>
 cp -f ../x86/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
