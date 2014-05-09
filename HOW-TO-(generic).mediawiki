@@ -46,6 +46,7 @@ If you are going to use FFdecsawrapper, you'll need this patch:
 
 <pre>
 patch -p1 < ../3.13-dvb-mutex.patch
+
 </pre>
 
 Add the TBS6680 driver to the build system.
