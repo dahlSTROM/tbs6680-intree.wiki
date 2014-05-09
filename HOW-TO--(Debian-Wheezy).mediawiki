@@ -93,7 +93,7 @@ patch -p0 < ../kconfig_patch
 If this does not give any errors, you are good to go.
 
 
-===='''Compile the new kernel'''====
+===='''Configure and compile the new kernel'''====
 
 '''I'm not going to add more configs. This is just to get you started. So when you compiled and installed 3.14.3 and want to upgrade, do 'make oldconfig'.'''
 
