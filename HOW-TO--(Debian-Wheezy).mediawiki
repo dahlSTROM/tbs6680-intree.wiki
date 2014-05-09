@@ -13,6 +13,7 @@ apt-get install git-core bin86 libncurses5-dev devscripts makedumpfile \
 kernel-package libelf-dev binutils-dev --no-install-recommends -y
 </pre>
 
+'''We need a newer kernel-package. This one is from Jessie, the file name will probably change sometime soon.'''
 
 <pre>
 wget http://ftp.de.debian.org/debian/pool/main/k/kernel-package/kernel-package_13.003_all.deb
@@ -85,6 +86,8 @@ If this does not give any errors, you are good to go.
 
 
 ===='''Compile the new kernel'''====
+
+'''I'm not going to add more configs. This is just to get you started. So when you compiled 3.14.3 and want to upgrade, do 'make oldconfig'.'''
 
 Todo: add config for a 32 bits kernel
 
