@@ -40,6 +40,7 @@ Add the TBS6680 driver to the build system.
 cp -f ../x86/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
 
 cp -ar ../x86/drivers/media/common/saa716x drivers/media/common
+
 </pre>
 
 '''For an amd64 kernel:'''
@@ -48,6 +49,7 @@ cp -ar ../x86/drivers/media/common/saa716x drivers/media/common
 cp -f ../amd64/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
 
 cp -ar ../amd64/drivers/media/common/saa716x drivers/media/common
+
 </pre>
 
 '''Next:'''
@@ -80,12 +82,14 @@ sed -i "s/abiname: $_ABINAME/abiname: 90/" debian/config/defines
 sed -i "s/ABINAME_PART='-$_ABINAME'/ABINAME_PART='-90'/g" debian/rules.gen
 
 fakeroot debian/rules debian/control-real
+
 </pre>
 
 I also don't want to compile the huge debug package:
 
 <pre>
 sed -i "s/DEBUG='True'/DEBUG='FALSE'/g" debian/rules.gen
+
 </pre>
 
 ===='''Compile the new kernel'''====
@@ -94,18 +98,21 @@ sed -i "s/DEBUG='True'/DEBUG='FALSE'/g" debian/rules.gen
 
 <pre>
 fakeroot make -f debian/rules.gen setup_i386_none_686-pae
+
 </pre>
 
 The BT_HCIVHCI module is misbehaving, so you may want to exlude it:
 
 <pre>
 sed -i "s/CONFIG_BT_HCIVHCI=m/# CONFIG_BT_HCIVHCI is not set/" debian/build/build_i386_none_686-pae/.config
+
 </pre>
 
 If you want to change your kernel config, do:
 
 <pre>
 make -C debian/build/build_i386_none_686-pae menuconfig
+
 </pre>
 
 Compile the common headers:
@@ -114,30 +121,35 @@ Compile the common headers:
 export CONCURRENCY_LEVEL=3
 
 fakeroot make -f debian/rules.gen binary-arch_i386_none_real
+
 </pre>
 
 Compile the arch dependend headers and the kernel (plus some stuff you will probably not use)
 
 <pre>
 fakeroot make -f debian/rules.gen binary-arch_i386_none_686-pae
+
 </pre>
 
 '''For an amd64  kernel:'''
 
 <pre>
 fakeroot make -f debian/rules.gen setup_amd64_none_amd64
+
 </pre>
 
 The BT_HCIVHCI module is misbehaving, so you may want to exlude it:
 
 <pre>
 sed -i "s/CONFIG_BT_HCIVHCI=m/# CONFIG_BT_HCIVHCI is not set/" debian/build//build_amd64_none_amd64/.config
+
 </pre>
 
 If you want to change your kernel config, do:
 
 <pre>
 make -C debian/build/build_amd64_none_amd64 menuconfig
+
 </pre>
 
 Compile the common headers:
@@ -146,12 +158,14 @@ Compile the common headers:
 export CONCURRENCY_LEVEL=3
 
 fakeroot make -f debian/rules.gen binary-arch_amd64_none_real
+
 </pre>
 
 Compile the arch dependend headers and the kernel (plus some stuff you will probably not use)
 
 <pre>
 fakeroot make -f debian/rules.gen binary-arch_amd64_none_amd64
+
 </pre>
 
 '''DONE! You can now install your kernel plus headers.'''
@@ -164,17 +178,19 @@ cd ..
 dpkg -i linux-image*
 
 dpkg -i linux-headers*
+
 </pre>
 
 If you have unmet dependencies, do:
 
 <pre>
 apt-get -f install
+
 </pre>
 
 ===='''Clean up'''====
 
 <pre>
 cd ..
-rm -rf tbs6680
+rm -rf tbs-intree
 </pre>
