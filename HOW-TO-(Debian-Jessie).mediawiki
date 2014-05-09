@@ -1,4 +1,4 @@
-In order to compile the TBS6680 drivers 'intree' into the kernel, you've got several options.
+In order to compile the TBS drivers 'intree' into the kernel, you've got several options.
 I'll outline the one that I use. That is: recompiling the Debian stock kernel that I am actually running, starting with Debian testing (Jessie, with a 3.13.10 kernel at the time of writing).
 
 So let's get starting!
@@ -18,20 +18,27 @@ kernel-package libelf-dev binutils-dev --no-install-recommends -y
 First, clone this repo:
 
 <pre>
+rm -rf tbs-intree
+
 git clone https://github.com/bas-t/tbs-intree.git && cd tbs-intree
+
 </pre>
 
 Next, get the source of the kernel:
 
 <pre>
 apt-get source linux && cd linux*
+
 </pre>
 
 If you are going to use FFdecsawrapper, you'll need this patch:
 
 <pre>
 patch -p1 < ../3.13-dvb-mutex.patch
+
 </pre>
+
+
 Add the TBS6680 driver to the build system.
 
 '''For a 32 bits kernel:'''
@@ -192,5 +199,7 @@ apt-get -f install
 
 <pre>
 cd ..
+
 rm -rf tbs-intree
+
 </pre>
