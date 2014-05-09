@@ -129,9 +129,9 @@ make-kpkg --rootcmd fakeroot --initrd kernel_image
 
 </pre>
 
-'''DONE! You can now install your kernel plus headers.'''
+'''DONE! You can now install your kernel.'''
 
-===='''Install the kernel plus headers'''====
+===='''Install the kernel'''====
 
 <pre>
 cd ..
