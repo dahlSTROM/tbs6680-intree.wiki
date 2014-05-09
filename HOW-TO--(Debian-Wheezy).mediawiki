@@ -6,11 +6,13 @@ So let's get starting!
 ===='''Prepare the build environment'''====
 <pre>
 apt-get build-dep --no-install-recommends linux-image-`uname -r` -y
+
 </pre>
 
 <pre>
 apt-get install git-core bin86 libncurses5-dev devscripts makedumpfile \
 kernel-package libelf-dev binutils-dev --no-install-recommends -y
+
 </pre>
 
 '''We need a newer kernel-package. This one is from Jessie, the file name will probably change sometime soon.'''
@@ -30,6 +32,7 @@ First, clone this repo:
 
 <pre>
 git clone https://github.com/bas-t/tbs-intree.git && cd tbs-intree
+
 </pre>
 
 Next, get the source of the kernel:
@@ -42,12 +45,14 @@ tar -xJf *.xz
 cd linux*
 
 make clean && make mrproper
+
 </pre>
 
 If you are going to use FFdecsawrapper, you'll need this patch:
 
 <pre>
 patch -p1 < ../3.13-dvb-mutex.patch
+
 </pre>
 
 
@@ -59,6 +64,7 @@ Add the TBS6680 driver to the build system.
 cp -f ../x86/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
 
 cp -ar ../x86/drivers/media/common/saa716x drivers/media/common
+
 </pre>
 
 '''For an amd64 kernel:'''
@@ -67,6 +73,7 @@ cp -ar ../x86/drivers/media/common/saa716x drivers/media/common
 cp -f ../amd64/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
 
 cp -ar ../amd64/drivers/media/common/saa716x drivers/media/common
+
 </pre>
 
 '''Next:'''
@@ -90,18 +97,25 @@ If this does not give any errors, you are good to go.
 
 '''I'm not going to add more configs. This is just to get you started. So when you compiled 3.14.3 and want to upgrade, do 'make oldconfig'.'''
 
-Todo: add config for a 32 bits kernel
+'''For a 3.14.3 i386 kernel:'''
+
+<pre>
+cp ../configs/Wheezy/i386/3.14.3/config .config
+
+</pre>
 
 '''For a 3.14.3 amd64 kernel:'''
 
 <pre>
 cp ../configs/Wheezy/amd64/3.14.3/config .config
+
 </pre>
 
 If you want to change your kernel config, do:
 
 <pre>
 make menuconfig
+
 </pre>
 
 Compile it:
@@ -112,6 +126,7 @@ make-kpkg --rootcmd fakeroot clean
 export CONCURRENCY_LEVEL=3
 
 make-kpkg --rootcmd fakeroot --initrd kernel_image
+
 </pre>
 
 '''DONE! You can now install your kernel plus headers.'''
@@ -124,4 +139,5 @@ cd ..
 dpkg -i *.deb
 
 reboot
+
 </pre>
