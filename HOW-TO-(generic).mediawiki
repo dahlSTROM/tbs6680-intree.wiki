@@ -119,6 +119,6 @@ make modules_install && make install
 
 ===='''Update bootloader'''====
 
-On Debian, I don't have to do anything, but you may have to update grub, lilo or whatever bootloader you are using.
+On Debian, I don't have to do anything. But you may have to update grub, lilo or whatever bootloader you are using.
 
 Consult your distro's documentation on how to do this.
