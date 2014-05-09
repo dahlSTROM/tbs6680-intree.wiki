@@ -21,6 +21,7 @@ wget http://ftp.de.debian.org/debian/pool/main/k/kernel-package/kernel-package_1
 dpkg -i kernel-package*
 
 rm -f kernel-package*
+
 </pre>
 
 ===='''Prepare the build'''====
