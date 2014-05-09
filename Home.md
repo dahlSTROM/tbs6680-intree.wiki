@@ -3,6 +3,8 @@ Welcome to the tbs-intree wiki!
 ### This wiki describes some usecases of this software
 
 
+* [Use it on Debian Wheezy](https://github.com/bas-t/tbs-intree/wiki/HOW-TO--%28Debian-Wheezy%29)
+
 * [Use it on Debian Jessie](https://github.com/bas-t/tbs-intree/wiki/HOW-TO-%28Debian-Jessie%29)
 
 * [Use it on any Linux machine](https://github.com/bas-t/tbs-intree/wiki/HOW-TO-%28generic%29)
