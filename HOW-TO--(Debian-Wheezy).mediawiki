@@ -31,6 +31,8 @@ rm -f kernel-package*
 First, clone this repo:
 
 <pre>
+rm -rf tbs-intree
+
 git clone https://github.com/bas-t/tbs-intree.git && cd tbs-intree
 
 </pre>
