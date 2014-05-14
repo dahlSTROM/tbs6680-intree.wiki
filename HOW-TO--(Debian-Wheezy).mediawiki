@@ -99,14 +99,14 @@ If this does not give any errors, you are good to go.
 
 '''I'm not going to add more configs. This is just to get you started. So when you compiled and installed 3.14.3 and want to upgrade, do 'make oldconfig'.'''
 
-'''For a 3.14.3 i386 kernel:'''
+'''For a 3.14.3/3.14.4 i386 kernel:'''
 
 <pre>
 cp ../configs/Wheezy/i386/3.14.3/config .config
 
 </pre>
 
-'''For a 3.14.3 amd64 kernel:'''
+'''For a 3.14.3/3.14.4 amd64 kernel:'''
 
 <pre>
 cp ../configs/Wheezy/amd64/3.14.3/config .config
