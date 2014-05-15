@@ -1,5 +1,5 @@
 In order to compile the supported TBS drivers 'intree' into the kernel, you've got several options.
-I'll outline the one that I use. That is: compiling a vanilla kernel (3.14.3 at the time of writing)
+I'll outline the one that I use. That is: compiling a vanilla kernel (3.14.4 at the time of writing)
 
 So let's get starting!
 
