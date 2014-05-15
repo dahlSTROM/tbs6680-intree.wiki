@@ -205,7 +205,7 @@ rm -rf tbs-intree
 
 ===='''NVIDIA Drivers'''====
 
-'''If you need NVIDIA drivers, get them from Jessie. The ones shipped with Wheezy are no good with 3.14 kernels:'''
+'''If you need NVIDIA drivers, get them from Jessie. The ones shipped with Wheezy are no good with 3.14 kernels.'''
 
 '''But before doing so, you'll have to reboot your machine, in order to run the freshly compiled kernel.'''
 
