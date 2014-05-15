@@ -194,6 +194,8 @@ apt-get -f install
 
 </pre>
 
+'''If you need NVIDIA drivers, get them from Jessie. The ones shipped with Wheezy are no good with 3.14 kernels.'''
+
 ===='''Clean up'''====
 
 <pre>
