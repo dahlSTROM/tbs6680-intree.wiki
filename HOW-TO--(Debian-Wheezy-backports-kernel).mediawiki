@@ -201,6 +201,8 @@ cd ..
 
 rm -rf tbs-intree
 
+reboot
+
 </pre>
 
 ===='''NVIDIA Drivers'''====
