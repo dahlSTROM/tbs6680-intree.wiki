@@ -5,6 +5,8 @@ Welcome to the tbs-intree wiki!
 
 * [Use it on Debian Wheezy (vanilla kernel)](https://github.com/bas-t/tbs-intree/wiki/HOW-TO--%28Debian-Wheezy-vanilla-kernel%29)
 
+* [Use it on Debian Wheezy (backports kernel)](https://github.com/bas-t/tbs-intree/wiki/HOW-TO--%28Debian-Wheezy-backports-kernel%29)
+
 * [Use it on Debian Jessie](https://github.com/bas-t/tbs-intree/wiki/HOW-TO-%28Debian-Jessie%29)
 
 * [Use it on any Linux machine](https://github.com/bas-t/tbs-intree/wiki/HOW-TO-%28generic%29)
