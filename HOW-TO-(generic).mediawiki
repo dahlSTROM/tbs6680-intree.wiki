@@ -5,7 +5,7 @@ So let's get starting!
 
 ===='''Prepare the build environment'''====
 
-'''This may be different for your distro'''
+'''This may be different for your distro, consult the docs of your distro in order to find the method to achieve a similar result'''
 
 <pre>
 apt-get build-dep --no-install-recommends linux-image-`uname -r` -y
