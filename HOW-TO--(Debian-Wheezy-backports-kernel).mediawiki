@@ -1,6 +1,6 @@
 In order to compile the supported TBS drivers 'intree' into the kernel, you've got several options.
 
-'''If you have enabled the 'backports' repo, including the source version of it in your sources.list, this is the way to go:'''
+'''If you have enabled the 'backports' repo (including the deb-src line) in your sources.list, this is the way to go:'''
 
 ===='''Prepare the build environment'''====
 <pre>
