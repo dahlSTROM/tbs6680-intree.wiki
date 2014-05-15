@@ -76,7 +76,7 @@ If this does not give any errors, you are good to go.
 
 ===='''Tweak version number of the kernel'''====
 
-In order to avoid conflicts with the running kernel, I give the one I am building a different version number.
+In order to avoid possible conflicts with other kernels, I give the one I am building a different version number.
 
 <pre>
 _ABINAME=$(cat debian/config/defines | grep 'abiname:' | awk -F"[ ]" '{ print $NF }')
