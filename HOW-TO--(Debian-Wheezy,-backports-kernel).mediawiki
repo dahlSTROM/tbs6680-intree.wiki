@@ -1,3 +1,6 @@
+'''Unless you know how to generate a linux-kbuild package, don't use this method yet.'''
+
+
 In order to compile the supported TBS drivers 'intree' into the kernel, you've got several options.
 
 '''If you have enabled the 'backports' repo (including the deb-src line) in your sources.list, this is the way to go:'''
