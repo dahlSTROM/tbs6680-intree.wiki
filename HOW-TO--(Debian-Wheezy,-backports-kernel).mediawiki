@@ -180,6 +180,11 @@ fakeroot make -f debian/rules.gen binary-arch_amd64_none_amd64
 '''DONE! You can now install your kernel plus headers.'''
 
 ===='''Install the kernel plus headers'''====
+<pre>
+apt-get -t wheezy-backports install initramfs-tools
+
+</pre>
+
 
 <pre>
 cd ..
