@@ -7,7 +7,7 @@ In order to compile the supported TBS drivers 'intree' into the kernel, you've g
 
 ===='''Prepare the build environment'''====
 <pre>
-apt-get build-dep --no-install-recommends linux-image-`uname -r` -y
+apt-get build-dep --no-install-recommends linux -y
 </pre>
 
 <pre>
