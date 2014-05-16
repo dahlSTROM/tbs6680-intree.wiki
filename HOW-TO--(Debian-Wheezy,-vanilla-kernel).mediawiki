@@ -15,6 +15,11 @@ kernel-package libelf-dev binutils-dev --no-install-recommends -y
 
 </pre>
 
+<pre>
+apt-get -t wheezy-backports install initramfs-tools
+
+</pre>
+
 '''We need a newer kernel-package. This one is from Jessie, the file name will probably change sometime soon.'''
 
 <pre>
