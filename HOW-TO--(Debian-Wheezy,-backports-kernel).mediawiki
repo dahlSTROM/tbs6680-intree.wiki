@@ -1,6 +1,3 @@
-'''Unless you know how to generate a linux-kbuild package, don't use this method yet.'''
-
-
 In order to compile the supported TBS drivers 'intree' into the kernel, you've got several options.
 
 '''If you have enabled the 'backports' repo (including the deb-src line) in your sources.list, this is the way to go:'''
@@ -181,7 +178,7 @@ fakeroot make -f debian/rules.gen binary-arch_amd64_none_amd64
 
 ===='''Install the kernel plus headers'''====
 <pre>
-apt-get -t wheezy-backports install initramfs-tools
+apt-get -t wheezy-backports install initramfs-tools linux-kbuild-3.14
 
 </pre>
 
