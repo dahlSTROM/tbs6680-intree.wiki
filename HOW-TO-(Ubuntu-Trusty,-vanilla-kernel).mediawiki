@@ -1,6 +1,6 @@
 ===='''Prepare the build environment'''====
 <pre>
-apt-get build-dep --no-install-recommends linux -y
+apt-get build-dep linux -y
 
 </pre>
 
