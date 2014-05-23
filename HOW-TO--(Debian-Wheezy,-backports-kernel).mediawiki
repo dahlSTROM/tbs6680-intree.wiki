@@ -107,13 +107,6 @@ fakeroot make -f debian/rules.gen setup_i386_none_686-pae
 
 </pre>
 
-The BT_HCIVHCI module is misbehaving, so you may want to exlude it:
-
-<pre>
-sed -i "s/CONFIG_BT_HCIVHCI=m/# CONFIG_BT_HCIVHCI is not set/" debian/build/build_i386_none_686-pae/.config
-
-</pre>
-
 If you want to change your kernel config, do:
 
 <pre>
@@ -141,13 +134,6 @@ fakeroot make -f debian/rules.gen binary-arch_i386_none_686-pae
 
 <pre>
 fakeroot make -f debian/rules.gen setup_amd64_none_amd64
-
-</pre>
-
-The BT_HCIVHCI module is misbehaving, so you may want to exlude it:
-
-<pre>
-sed -i "s/CONFIG_BT_HCIVHCI=m/# CONFIG_BT_HCIVHCI is not set/" debian/build//build_amd64_none_amd64/.config
 
 </pre>
 
