@@ -7,9 +7,9 @@ Welcome to the tbs-intree wiki!
 
 * [Use it on Debian Wheezy (backports kernel)](https://github.com/bas-t/tbs-intree/wiki/HOW-TO--%28Debian-Wheezy,-backports-kernel%29)
 
-* [Use it on Debian Jessie](https://github.com/bas-t/tbs-intree/wiki/HOW-TO-%28Debian-Jessie%29)
+* [Use it on Debian Jessie (default stock kernel)](https://github.com/bas-t/tbs-intree/wiki/HOW-TO-%28Debian-Jessie%29)
 
-* [Use it on Ubuntu Trusty](https://github.com/bas-t/tbs-intree/wiki/HOW-TO-%28Ubuntu-Trusty%29)
+* [Use it on Ubuntu Trusty (default stock kernel)](https://github.com/bas-t/tbs-intree/wiki/HOW-TO-%28Ubuntu-Trusty%29)
 
 * [Use it on Ubuntu Trusty (vanilla kernel)](https://github.com/bas-t/tbs-intree/wiki/HOW-TO-%28Ubuntu-Trusty,-vanilla-kernel%29)
 
