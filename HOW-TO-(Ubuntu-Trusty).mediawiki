@@ -1,0 +1,120 @@
+===='''Prepare the build environment'''====
+<pre>
+apt-get build-dep linux -y
+
+</pre>
+
+<pre>
+apt-get install kernel-package bin86 devscripts \
+binutils-dev crash libncurses5-dev libgtk2.0-dev \
+libnuma-dev libperl-dev --no-install-recommends -y
+
+</pre>
+
+===='''Prepare the build'''====
+
+First, clone this repo:
+
+<pre>
+rm -rf tbs-intree
+
+git clone https://github.com/bas-t/tbs-intree.git && cd tbs-intree
+
+</pre>
+
+Next, get the source of the kernel:
+
+<pre>
+apt-get source linux && cd linux*
+
+</pre>
+
+If you are going to use FFdecsawrapper, you'll need this patch:
+
+<pre>
+patch -p1 < ../3.13-dvb-mutex.patch
+
+</pre>
+
+
+Add the TBS drivers to the build system.
+
+'''For a 32 bits kernel (not reccomended):'''
+
+<pre>
+cp -f ../x86/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
+
+cp -ar ../x86/drivers/media/common/saa716x drivers/media/common
+
+</pre>
+
+'''For an amd64 kernel:'''
+
+<pre>
+cp -f ../amd64/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
+
+cp -ar ../amd64/drivers/media/common/saa716x drivers/media/common
+
+</pre>
+
+'''Next:'''
+
+<pre>
+sed -i "s/obj-y += b2c2\/ saa7146\/ siano\//obj-y += b2c2\/ saa7146\/ siano\/ saa716x\//" drivers/media/common/Makefile
+
+sed -i "$ a\
+source \"drivers/media/common/saa716x/Kconfig\"" drivers/media/common/Kconfig
+
+patch -p0 < ../makefile_patch
+
+patch -p0 < ../kconfig_patch
+
+</pre>
+
+If this does not give any errors, you are good to go.
+
+
+===='''Configure and compile the new kernel'''====
+
+<pre>
+chmod a+x debian/scripts/*
+
+chmod a+x debian/scripts/misc/*
+
+fakeroot debian/rules updateconfigs
+
+</pre>
+
+If you want to change your kernel config, do:
+
+<pre>
+fakeroot debian/rules editconfigs
+
+</pre>
+
+Compile it:
+
+<pre>
+fakeroot debian/rules clean
+
+DEB_BUILD_OPTIONS=parallel=2 AUTOBUILD=1 NOEXTRAS=1 \
+skipabi=true fakeroot debian/rules binary-headers binary-generic
+
+</pre>
+
+'''DONE! You can now install your kernel.'''
+
+===='''Install the kernel'''====
+
+<pre>
+cd ..
+
+dpkg -i linux-image*
+
+dpkg -i linux-headers*
+
+apt-get -f install
+
+reboot
+
+</pre>
