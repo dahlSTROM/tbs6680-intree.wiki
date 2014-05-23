@@ -9,7 +9,7 @@ apt-get build-dep linux -y
 <pre>
 apt-get install kernel-package bin86 devscripts \
 binutils-dev crash libncurses5-dev libgtk2.0-dev \
-libnuma-dev libperl-dev --no-install-recommends -y
+libnuma-dev libperl-dev git-core --no-install-recommends -y
 
 </pre>
 
