@@ -99,8 +99,7 @@ Compile it:
 <pre>
 fakeroot debian/rules clean
 
-DEB_BUILD_OPTIONS=parallel=3 AUTOBUILD=1 NOEXTRAS=1 \
-skipabi=true fakeroot debian/rules binary-headers binary-generic
+AUTOBUILD=1 NOEXTRAS=1 skipabi=true fakeroot debian/rules binary-headers binary-generic
 
 </pre>
 
