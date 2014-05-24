@@ -24,6 +24,15 @@ git clone https://github.com/bas-t/tbs-intree.git && cd tbs-intree
 
 </pre>
 
+'''A note on 6281 and 6285 adapters: they are DVB-T/T2/C capable, but you'll have to choose. The default is DVB-C. If you prefer to operate them in DVB-T/T2 mode, do:'''
+
+<pre>
+mv tbs62x1fe_driver.o_shipped_DVB-T_amd64 amd64/drivers/media/dvb-frontends/tbs62x1fe_driver.o_shipped
+
+mv tbs62x1fe_driver.o_shipped_DVB-T_x86 x86/drivers/media/dvb-frontends/tbs62x1fe_driver.o_shipped
+
+</pre>
+
 Next, get the source of the kernel:
 
 <pre>
