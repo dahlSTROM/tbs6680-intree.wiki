@@ -114,6 +114,8 @@ sed -i 's/3.13.0-24/3.13.0-90/g' debian/changelog
 
 sed -i 's/3.13.0-24/3.13.0-90/g' debian.master/changelog
 
+mv debian.master/abi/3.13.0-24.46 debian.master/abi/3.13.0-90.46
+
 </pre>
 
 Compile it:
