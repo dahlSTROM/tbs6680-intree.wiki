@@ -114,6 +114,11 @@ sed -i 's/3.13.0-24/3.13.0-90/g' debian/changelog
 
 sed -i 's/3.13.0-24/3.13.0-90/g' debian.master/changelog
 
+</pre>
+
+The abi dir is 3.13.0-24.46 at the time of writing. Change that as well:
+
+<pre>
 mv debian.master/abi/3.13.0-24.46 debian.master/abi/3.13.0-90.46
 
 </pre>
