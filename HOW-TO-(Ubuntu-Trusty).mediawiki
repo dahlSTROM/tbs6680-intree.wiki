@@ -1,5 +1,3 @@
-'''TODO: up the version number of the kernel.'''
-
 ===='''Prepare the build environment'''====
 <pre>
 apt-get build-dep linux -y
@@ -91,6 +89,20 @@ If you want to change your kernel config, do:
 
 <pre>
 fakeroot debian/rules editconfigs
+
+</pre>
+
+At the time of writing, the kernel version is 3.13.0-24
+To avoid conflicts with the running kernel, we change  that to 3.13.0-90
+
+<pre>
+sed -i 's/3.13.0-24/3.13.0-90/g' debian/control
+
+sed -i 's/3.13.0-24/3.13.0-90/g' debian/control.stub
+
+sed -i 's/3.13.0-24/3.13.0-90/g' debian/changelog
+
+sed -i 's/3.13.0-24/3.13.0-90/g' debian.master/changelog
 
 </pre>
 
