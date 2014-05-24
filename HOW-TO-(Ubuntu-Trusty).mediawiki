@@ -93,6 +93,7 @@ fakeroot debian/rules editconfigs
 </pre>
 
 At the time of writing, the kernel version is 3.13.0-24
+
 To avoid conflicts with the running kernel, we change  that to 3.13.0-90
 
 <pre>
