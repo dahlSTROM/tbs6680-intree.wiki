@@ -145,6 +145,10 @@ dpkg -i linux-headers*
 
 apt-get -f install
 
+cd ..
+
+rm -rf tbs-intree
+
 reboot
 
 </pre>
