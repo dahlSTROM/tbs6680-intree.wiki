@@ -116,7 +116,7 @@ fakeroot make -f debian/rules.gen setup_i386_none_686-pae
 
 </pre>
 
-If you want to change your kernel config, do:
+If you want to change your kernel config (mostly if you use >4 DVB adapters), do:
 
 <pre>
 make -C debian/build/build_i386_none_686-pae menuconfig
@@ -146,7 +146,7 @@ fakeroot make -f debian/rules.gen setup_amd64_none_amd64
 
 </pre>
 
-If you want to change your kernel config, do:
+If you want to change your kernel config (mostly if you use >4 DVB adapters), do:
 
 <pre>
 make -C debian/build/build_amd64_none_amd64 menuconfig
