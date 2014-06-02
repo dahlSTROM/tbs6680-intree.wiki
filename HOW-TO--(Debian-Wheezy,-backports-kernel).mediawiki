@@ -1,3 +1,5 @@
+'''A note on 6281 and 6285 adapters: they are DVB-T/T2/C capable, but at the moment only DVB-C is supported.'''
+
 In order to compile the supported TBS drivers 'intree' into the kernel, you've got several options.
 
 '''If you have enabled the 'backports' repo (including the deb-src line) in your sources.list, this is the way to go:'''
@@ -22,9 +24,6 @@ rm -rf tbs-intree
 git clone https://github.com/bas-t/tbs-intree.git && cd tbs-intree
 
 </pre>
-
-'''A note on 6281 and 6285 adapters: they are DVB-T/T2/C capable, but at the moment only DVB-C is supported.'''
-
 
 Next, get the source of the kernel:
 
