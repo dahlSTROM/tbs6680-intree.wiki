@@ -10,8 +10,10 @@ apt-get build-dep --no-install-recommends linux -y
 </pre>
 
 <pre>
-apt-get install git-core bin86 libncurses5-dev devscripts makedumpfile \
-kernel-package libelf-dev binutils-dev python-six --no-install-recommends -y
+apt-get install git-core bin86 libncurses5-dev devscripts \
+makedumpfile kernel-wedge kernel-package libelf-dev binutils-dev \
+python-six libfile-fcntllock-perl --no-install-recommends -y
+
 </pre>
 
 ===='''Prepare the build'''====
