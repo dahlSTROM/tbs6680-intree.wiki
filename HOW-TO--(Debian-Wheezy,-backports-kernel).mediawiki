@@ -151,9 +151,8 @@ make -C debian/build/build_amd64_none_amd64 menuconfig
 Compile the common headers:
 
 <pre>
-export CONCURRENCY_LEVEL=3
-
-fakeroot make -f debian/rules.gen binary-arch_amd64_none_real
+fakeroot make -f debian/rules.gen binary-arch_amd64_none_real \
+DEBIAN_KERNEL_JOBS=${NR_CPUS}
 
 </pre>
 
