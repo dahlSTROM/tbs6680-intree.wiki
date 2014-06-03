@@ -4,6 +4,13 @@ In order to compile the supported TBS drivers 'intree' into the kernel, you've g
 
 '''If you have enabled the 'backports' repo (including the deb-src line) in your sources.list, this is the way to go:'''
 
+But this also works when you have jessie enabled. If you do, don't forget to do:
+
+<pre>
+apt-get -t jessie install gcc g++
+
+</pre>
+
 ===='''Prepare the build environment'''====
 <pre>
 apt-get build-dep --no-install-recommends linux -y
