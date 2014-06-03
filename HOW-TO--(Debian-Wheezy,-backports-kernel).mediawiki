@@ -119,7 +119,9 @@ make -C debian/build/build_i386_none_686-pae menuconfig
 Compile the common headers:
 
 <pre>
-export CONCURRENCY_LEVEL=3
+CONCURRENCY_LEVEL=3
+
+export CONCURRENCY_LEVEL
 
 fakeroot make -f debian/rules.gen binary-arch_i386_none_real
 
