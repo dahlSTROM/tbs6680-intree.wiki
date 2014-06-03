@@ -41,6 +41,13 @@ apt-get source linux && cd linux*
 
 </pre>
 
+Just to make sure you don't miss any build deps:
+
+<pre>
+dpkg-checkbuilddeps
+
+</pre>
+
 If you are going to use FFdecsawrapper, you'll need this patch:
 
 <pre>
