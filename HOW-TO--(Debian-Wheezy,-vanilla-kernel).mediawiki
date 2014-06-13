@@ -23,7 +23,7 @@ apt-get -t wheezy-backports install initramfs-tools
 
 </pre>
 
-'''We need a newer kernel-package. This one is from Jessie, the file name will probably change sometime soon.'''
+'''We need a newer kernel-package when compiling a 3.15.x kernel. This one is from Jessie, the file name will probably change sometime soon.'''
 
 <pre>
 wget http://ftp.de.debian.org/debian/pool/main/k/kernel-package/kernel-package_13.003_all.deb
