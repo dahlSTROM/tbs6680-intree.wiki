@@ -176,14 +176,6 @@ apt-get -t wheezy-backports install initramfs-tools linux-kbuild-3.14
 </pre>
 
 
-Or from jessie:
-
-<pre>
-apt-get -t jessie install initramfs-tools linux-kbuild-3.14
-
-</pre>
-
-
 <pre>
 cd ..
 
