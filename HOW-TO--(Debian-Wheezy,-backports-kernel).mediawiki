@@ -4,13 +4,6 @@ In order to compile the supported TBS drivers 'intree' into the kernel, you've g
 
 '''If you have enabled the 'backports' repo (including the deb-src line) in your sources.list, this is the way to go:'''
 
-But this also works when you have jessie (plus sources) enabled. The advantage: building with gcc/g++ 4.8 against updated libs. As a bonus: faster performance of FFdecsawrapper (plus ~8%). Downside: you may have to fix a couple of things. Don't forget to do:
-
-<pre>
-apt-get -t jessie install gcc g++
-
-</pre>
-
 ===='''Prepare the build environment'''====
 <pre>
 apt-get build-dep --no-install-recommends linux -y
@@ -19,7 +12,7 @@ apt-get build-dep --no-install-recommends linux -y
 <pre>
 apt-get install git-core bin86 libncurses5-dev devscripts \
 makedumpfile kernel-wedge kernel-package libelf-dev binutils-dev \
-python-six libfile-fcntllock-perl --no-install-recommends -y
+python-six libfile-fcntllock-perl fakeroot --no-install-recommends -y
 
 </pre>
 
