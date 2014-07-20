@@ -51,15 +51,6 @@ patch -p1 < ../3.13-dvb-mutex.patch
 
 ===='''Add the TBS drivers to the build system'''====
 
-'''For a 32 bits kernel (not reccomended):'''
-
-<pre>
-cp -f ../x86/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
-
-cp -ar ../x86/drivers/media/common/saa716x drivers/media/common
-
-</pre>
-
 '''For an amd64 kernel:'''
 
 <pre>
@@ -110,34 +101,6 @@ sed -i "s/DEBUG='True'/DEBUG='FALSE'/g" debian/rules.gen
 </pre>
 
 ===='''Compile the new kernel'''====
-
-'''For a 32 bits kernel:'''
-
-<pre>
-fakeroot make -f debian/rules.gen setup_i386_none_686-pae
-
-</pre>
-
-If you want to change your kernel config (mostly if you use >4 DVB adapters), do:
-
-<pre>
-make -C debian/build/build_i386_none_686-pae menuconfig
-
-</pre>
-
-Compile the common headers:
-
-<pre>
-fakeroot make -f debian/rules.gen binary-arch_i386_none_real
-
-</pre>
-
-Compile the arch dependend headers and the kernel (plus some stuff you will probably not use)
-
-<pre>
-fakeroot make -j 3 -f debian/rules.gen binary-arch_i386_none_686-pae
-
-</pre>
 
 '''For an amd64  kernel:'''
 
