@@ -58,15 +58,6 @@ patch -p1 < ../3.13-dvb-mutex.patch
 
 ===='''Add the TBS drivers to the build system.'''====
 
-'''For a 32 bits kernel (not reccomended):'''
-
-<pre>
-cp -f ../x86/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
-
-cp -ar ../x86/drivers/media/common/saa716x drivers/media/common
-
-</pre>
-
 '''For an amd64 kernel:'''
 
 <pre>
@@ -96,13 +87,6 @@ If this does not give any errors, you are good to go.
 ===='''Configure and compile the new kernel'''====
 
 '''I'm not going to add more configs. This is just to get you started. So when you compiled and installed 3.14.3 and want to upgrade, do 'make oldconfig'.'''
-
-'''For a 3.14.3/3.14.4 i386 kernel:'''
-
-<pre>
-cp ../configs/Wheezy/i386/3.14.3/config .config
-
-</pre>
 
 '''For a 3.14.3/3.14.4 amd64 kernel:'''
 
