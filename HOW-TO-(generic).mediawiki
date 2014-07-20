@@ -54,15 +54,6 @@ patch -p1 < ../3.13-dvb-mutex.patch
 
 Add the TBS drivers to the build system.
 
-'''For a 32 bits kernel (not reccomended):'''
-
-<pre>
-cp -f ../x86/drivers/media/dvb-frontends/* drivers/media/dvb-frontends/
-
-cp -ar ../x86/drivers/media/common/saa716x drivers/media/common
-
-</pre>
-
 '''For an amd64 kernel:'''
 
 <pre>
@@ -88,20 +79,11 @@ patch -p0 < ../kconfig_patch
 
 ===='''Compile the kernel'''====
 
-'''I've included 3.14.3 configs, you may want to use them. They are in the 'configs' dir. If you do, you can omit the next two commands.'''
-
 <pre>
 make oldconfig
 
 </pre>
 
-The BT_HCIVHCI module is misbehaving, so you may want to exlude it:
-
-
-<pre>
-sed -i "s/CONFIG_BT_HCIVHCI=m/# CONFIG_BT_HCIVHCI is not set/" .config
-
-</pre>
 If you want to change you kernel config:
 
 <pre>
