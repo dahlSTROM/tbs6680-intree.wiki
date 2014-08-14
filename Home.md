@@ -13,4 +13,4 @@ Welcome to the tbs-intree wiki!
 
 * [Use it on Ubuntu Trusty (vanilla kernel)](https://github.com/bas-t/tbs-intree/wiki/HOW-TO-%28Ubuntu-Trusty,-vanilla-kernel%29)
 
-* [Use it on any Linux machine](https://github.com/bas-t/tbs-intree/wiki/HOW-TO-%28generic%29)
+* [Use it on any Linux machine](https://github.com/dahlSTROM/tbs6680-intree/wiki/How-to-%28generic%29)
