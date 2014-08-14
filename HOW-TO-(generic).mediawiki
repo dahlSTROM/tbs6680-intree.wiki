@@ -1,6 +1,3 @@
-'''A note on 6281 and 6285 adapters: they are DVB-T/T2/C capable, but at the moment only DVB-C is supported.'''
-
-
 In order to compile the supported TBS drivers 'intree' into the kernel, you've got several options.
 This is the option that should work on any distro.
 
