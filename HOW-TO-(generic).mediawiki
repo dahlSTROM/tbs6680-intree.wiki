@@ -23,7 +23,7 @@ kernel-package binutils-dev libelf-dev --no-install-recommends -y
 First, clone this repo:
 
 <pre>
-rm -rf tbs-intree
+rm -rf tbs6680-intree
 
 git clone https://github.com/dahlSTROM/tbs6680-intree.git && cd tbs6680-intree
 
