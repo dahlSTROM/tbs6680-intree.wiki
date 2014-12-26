@@ -68,9 +68,9 @@ sed -i "s/obj-y += b2c2\/ saa7146\/ siano\//obj-y += b2c2\/ saa7146\/ siano\/ sa
 sed -i "$ a\
 source \"drivers/media/common/saa716x/Kconfig\"" drivers/media/common/Kconfig
 
-patch -p0 < ../makefile_patch
+patch -p0 < ../Makefile.patch
 
-patch -p0 < ../kconfig_patch
+patch -p0 < ../Kconfig.patch
 
 </pre>
 
