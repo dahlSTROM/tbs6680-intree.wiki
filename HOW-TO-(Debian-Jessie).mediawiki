@@ -21,9 +21,9 @@ kernel-package libelf-dev binutils-dev python-six --no-install-recommends -y
 First, clone this repo:
 
 <pre>
-rm -rf tbs-intree
+rm -rf tbs6680-intree
 
-git clone https://github.com/bas-t/tbs-intree.git && cd tbs-intree
+https://github.com/dahlSTROM/tbs6680-intree.git && cd tbs6680-intree
 
 </pre>
 
@@ -61,9 +61,9 @@ sed -i "s/obj-y += b2c2\/ saa7146\/ siano\//obj-y += b2c2\/ saa7146\/ siano\/ sa
 sed -i "$ a\
 source \"drivers/media/common/saa716x/Kconfig\"" drivers/media/common/Kconfig
 
-patch -p0 < ../makefile_patch
+patch -p0 < ../Makefile.patch
 
-patch -p0 < ../kconfig_patch
+patch -p0 < ../Kconfig.patch
 
 </pre>
 
@@ -148,6 +148,6 @@ apt-get -f install
 <pre>
 cd ..
 
-rm -rf tbs-intree
+rm -rf tbs6680-intree
 
 </pre>
