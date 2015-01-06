@@ -32,7 +32,7 @@ git clone https://github.com/dahlSTROM/tbs6680-intree.git && cd tbs6680-intree
 Next, get the source of the kernel:
 
 <pre>
-wget https://www.kernel.org/pub/linux/kernel/v3.x/linux-3.14.3.tar.xz
+wget https://www.kernel.org/pub/linux/kernel/v3.x/linux-3.17.7.tar.xz
 
 tar -xJf *.tar.xz
 
