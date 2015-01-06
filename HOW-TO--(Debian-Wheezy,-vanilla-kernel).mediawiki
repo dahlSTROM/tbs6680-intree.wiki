@@ -1,6 +1,3 @@
-'''A note on 6281 and 6285 adapters: they are DVB-T/T2/C capable, but at the moment only DVB-C is supported.'''
-
-
 In order to compile the supported TBS drivers 'intree' into the kernel, you've got several options.
 I'll outline the one that I use. That is: compiling a vanilla kernel (3.14.4 at the time of writing)
 
@@ -29,16 +26,16 @@ apt-get -t wheezy-backports install initramfs-tools
 First, clone this repo:
 
 <pre>
-rm -rf tbs-intree
+rm -rf tbs6680-intree
 
-git clone https://github.com/bas-t/tbs-intree.git && cd tbs-intree
+git clone https://github.com/dahlSTROM/tbs6680-intree.git && cd tbs6680-intree
 
 </pre>
 
 Next, get the source of the kernel:
 
 <pre>
-wget https://www.kernel.org/pub/linux/kernel/v3.x/linux-3.14.4.tar.xz
+wget https://www.kernel.org/pub/linux/kernel/v3.x/linux-3.17.7.tar.xz
 
 tar -xJf *.xz
 
@@ -75,9 +72,9 @@ sed -i "s/obj-y += b2c2\/ saa7146\/ siano\//obj-y += b2c2\/ saa7146\/ siano\/ sa
 sed -i "$ a\
 source \"drivers/media/common/saa716x/Kconfig\"" drivers/media/common/Kconfig
 
-patch -p0 < ../makefile_patch
+patch -p0 < ../Makefile.patch
 
-patch -p0 < ../kconfig_patch
+patch -p0 < ../Kconfig.patch
 
 </pre>
 
