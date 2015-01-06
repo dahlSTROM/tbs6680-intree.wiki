@@ -1,6 +1,3 @@
-'''A note on 6281 and 6285 adapters: they are DVB-T/T2/C capable, but at the moment only DVB-C is supported.'''
-
-
 ===='''Prepare the build environment'''====
 <pre>
 apt-get build-dep linux -y
